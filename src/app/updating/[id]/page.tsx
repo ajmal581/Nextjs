@@ -4,11 +4,9 @@
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import '../../components/nav.css';
+import '../../components/navbar/nav.css';
 import styles from "../../components/reg.module.css";
-
-import form from "../components/form.module.css";
-import Navbar from '../../components/Navbar.jsx';
+import Navbar from '../../components/navbar/Navbar.jsx';
 
 
 interface Task {
@@ -17,30 +15,6 @@ interface Task {
   description: string;
   status:string;
 }
-
-
-
-export async function getTsk() {
-
-    const token = localStorage.getItem("token");
-    if (!token) {
-      
-      return;
-    }
-
-    const taskFields: { title?: string; description?: string; status?: string } = {};
-    const { id } = useParams();
-
-    const res = await fetch(`http://localhost:3001/tasks/${id}`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`,
-        }
-      });
-      return res.json();
-    }
-
 
 
 export default function UpdateTask() {
@@ -78,7 +52,7 @@ export default function UpdateTask() {
     }
 
     try {
-  const res = await fetch(`http://localhost:3001/tasks/${id}`, { // 👈 fetch task with ID 1
+  const res = await fetch(process.env.NEXT_PUBLIC_TASK! + id, { 
     method: "GET",
     headers: {
       "Content-Type": "application/json",
@@ -134,7 +108,7 @@ export default function UpdateTask() {
     
 
     try {
-      const res = await fetch(`http://localhost:3001/tasks/${id}`, {
+      const res = await fetch(process.env.NEXT_PUBLIC_TASK! + id, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -146,9 +120,8 @@ export default function UpdateTask() {
       const data = await res.json();
 
       if (res.ok) {
-        //setMessage("Task updated successfully!");
         alert("Task updated successfully!");
-        router.push('/select');
+        router.push(process.env.NEXT_PUBLIC_SELECT!);
       } else {
         setMessage(data.message || "Failed to update task.");
       }
@@ -211,7 +184,7 @@ export default function UpdateTask() {
         </div>
 
       </form>
-      {message && <p>{message}</p>}
+      
 
 
       

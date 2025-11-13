@@ -1,6 +1,4 @@
 
-
-
 "use client";
 
 import styles from "./components/reg.module.css";
@@ -39,10 +37,10 @@ export default function RegisterForm() {
     
 
     try {
-      const res = await fetch('http://localhost:3001/auth/login', {
+      const res = await fetch(process.env.NEXT_PUBLIC_LOG!, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email, password }), 
       });
 
       const data = await res.json();
@@ -55,7 +53,7 @@ export default function RegisterForm() {
         localStorage.setItem('token', token);
 
         alert('Login successful');
-        router.push('/select'); // Redirect after login
+        router.push(process.env.NEXT_PUBLIC_SELECT!); 
       } else {
         alert(data.message || 'Invalid credentials');
       }
@@ -63,6 +61,8 @@ export default function RegisterForm() {
       setError('Something went wrong. Please try again.');
     }
   };
+
+  
 
 
   return (
@@ -106,7 +106,7 @@ export default function RegisterForm() {
 
         <div className={styles.signin}>
           <p>
-            To create an account <a href="/reg">Register here</a>.
+            To create an account <a href={`${process.env.NEXT_PUBLIC_REGISTER}`}>Register here</a>.
           </p>
         </div>
       </form>

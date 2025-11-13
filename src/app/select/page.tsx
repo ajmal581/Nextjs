@@ -1,13 +1,12 @@
 "use client";
-
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 export const dynamic = 'force-dynamic';
-import   "../components/nav.css";
+import   "../components/navbar/nav.css";
 import styles from "../components/btn.module.css";
 import form from "../components/form.module.css";
-import Navbar from '../components/Navbar.jsx';
+import Navbar from '../components/navbar/Navbar.jsx';
 
 
 interface Task {
@@ -18,25 +17,13 @@ interface Task {
 }
 
 
-export class User {
-  id: number;
-  title: string;
-  description: string;
-  status : string;
 
-  constructor(id: number, title: string, description: string, status : string) {
-    this.id = id;
-    this.title = title;
-    this.description = description;
-    this.status=status;
-  }
-}
 
 
 
 
 export default function RetrieveTasks() {
-  const [tasks, setTasks] = useState<any[]>([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
   const [message, setMessage] = useState("");
   const router = useRouter();
 
@@ -46,7 +33,6 @@ export default function RetrieveTasks() {
 
 
   useEffect(() => {
-    //router.refresh();
        async function myTsk(){
         
     
@@ -60,7 +46,7 @@ export default function RetrieveTasks() {
     }
 
     try {
-      const res = await fetch("http://localhost:3001/tasks", {
+      const res = await fetch(process.env.NEXT_PUBLIC_TASK!, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -74,7 +60,6 @@ export default function RetrieveTasks() {
         if (Array.isArray(data) && data.length > 0) {
           setTasks(data);
         } else {
-          //setMessage("No tasks found.");
         }
       } else {
         setMessage(data.message || "Failed to retrieve tasks.");
@@ -101,7 +86,7 @@ export default function RetrieveTasks() {
     if (!confirm("Are you sure you want to delete this task?")) return;
 
     try {
-      const res = await fetch(`http://localhost:3001/tasks/${taskId}`, {
+      const res = await fetch(process.env.NEXT_PUBLIC_TASK! + taskId, {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",
@@ -126,7 +111,7 @@ export default function RetrieveTasks() {
   };
 
   const handleUpdate = (taskId: number) => {
-    router.push('/updating/'+[taskId]);
+    router.push(process.env.NEXT_PUBLIC_UPDATE!+[taskId]);
 
   };
 
@@ -154,7 +139,7 @@ const handleClick = () => {
     }
 
     try {
-      const res = await fetch("http://localhost:3001/tasks", {
+      const res = await fetch(process.env.NEXT_PUBLIC_TASK!, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -198,7 +183,7 @@ const handleClick = () => {
     }
 
     try {
-      const res = await fetch("http://localhost:3001/tasks/" + taskTemp  , {
+      const res = await fetch(process.env.NEXT_PUBLIC_TASK! + taskTemp  , {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -231,7 +216,7 @@ const handleClick = () => {
     }
 
     try {
-      const res = await fetch("http://localhost:3001/tasks?status=" + taskStatus, {
+      const res = await fetch(process.env.NEXT_PUBLIC_STATUS! + taskStatus, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -268,7 +253,7 @@ const handleClick = () => {
       <h1 style={{ textAlign: "center"}}>Tasks</h1>
 
 <div style={{ textAlign: "center", padding: "20px" }}>
-      <button onClick={() => router.push('/createTask')}  className={styles.button}>Add New Task</button>
+      <button onClick={() => router.push(process.env.NEXT_PUBLIC_CREATE!)}  className={styles.button}>Add New Task</button>
 </div>
 
 

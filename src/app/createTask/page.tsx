@@ -1,10 +1,9 @@
 "use client";
-//import styles from "../components/register.module.css";
-import   "../components/nav.css";
+import   "../components/navbar/nav.css";
 import styles from "../components/reg.module.css";
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import Navbar from '../components/Navbar.jsx';
+import Navbar from '../components/navbar/Navbar.jsx';
 
 export default function RegisterForm() {
   const [passwordRepeat, setPasswordRepeat] = useState("");
@@ -42,16 +41,12 @@ export default function RegisterForm() {
 
     const token = localStorage.getItem("token");
     if (!token) {
-      //setMessage("You must be logged in to update a task.");
       return;
     }
 
-    //alert(taskTitle);
-    //alert(taskDescription);
-
     try {
 
-      const res = await fetch(`http://localhost:3001/tasks`, {
+      const res = await fetch(process.env.NEXT_PUBLIC_TASK!, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -66,7 +61,7 @@ export default function RegisterForm() {
         
 
         alert('Task successfully Added');
-        router.push('/select'); // Redirect after login
+        router.push(process.env.NEXT_PUBLIC_SELECT!); 
       } else {
         alert(data.message || 'Invalid credentials');
       }
@@ -78,15 +73,7 @@ export default function RegisterForm() {
 
   return (
     <div >
-        {/* <div>
-      
-      <ul>
-  <li><a href="/select">Task Scheduler</a></li>
-  <li><a href="/select">Tasks</a></li>
-  <li><a href="#contact">Contact</a></li>
-  <li><a href="#about">About</a></li>
-</ul>
-    </div> */}
+        
     <div> <Navbar/> </div>
 
       <form onSubmit={formSubmit}>

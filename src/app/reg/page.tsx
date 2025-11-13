@@ -1,5 +1,4 @@
 "use client";
-//import styles from "../components/register.module.css";
 import styles from "../components/reg.module.css";
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -33,7 +32,7 @@ export default function RegisterForm() {
     
 
     try {
-      const res = await fetch('http://localhost:3001/auth/signup', {
+      const res = await fetch(process.env.NEXT_PUBLIC_TASK!, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ "email": email, "password" : password,  "name" : userName  }),
@@ -51,7 +50,7 @@ export default function RegisterForm() {
         }
 
         
-        router.push('/'); // Redirect after login
+        router.push('/'); 
       } else {
         alert(data.message || 'Invalid credentials');
       }
